@@ -1,0 +1,6 @@
+export { IssueDetail } from './IssueDetail'
+export { IssueCard } from './IssueCard'
+export { IssueHistory } from './IssueHistory'
+export { IssueComments } from './IssueComments'
+export { IssueCreatorModal } from './IssueCreatorModal'
+export { FloatingActionBar } from './FloatingActionBar'
