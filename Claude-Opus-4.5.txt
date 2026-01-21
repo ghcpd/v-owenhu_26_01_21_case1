@@ -1,0 +1,325 @@
+User: UI Specification: AgileNexus - Enterprise Scrum Management System
+You are a senior frontend engineer. Please generate a complete UI Case sample according to the following requirements:
+
+1. Real-world Use Case
+AgileNexus: A professional-grade Agile project management tool designed for software engineering teams. The platform allows product owners, scrum masters, and developers to manage product backlogs, track active sprints via Kanban boards, analyze team velocity, and maintain a centralized knowledge base for technical requirements and documentation.
+
+2. Functional Requirements
+Implement the following 5 features:
+(1) Feed / Dashboard Homepage (/) Display an infinite scroll activity feed with tabs (Team Updates, My Tasks, Mentions). Feed items should show task/issue titles, truncated descriptions, optional attachments/thumbnails, priority indicators, and comment counts.
+(2) Issue Detail Page (/issue/:id) Show issue header with title, status (To Do, In Progress, Done), priority tags, and action buttons (Assign to Me, Log Work). Display a history list sortable by Activity or Time. Issue content should support full rich text / Markdown for technical specs with a floating interaction bar for status updates and approvals.
+(3) Search & Filter Page (/search?q=keyword) Provide advanced filters (By Project, By Sprint, By Member, By Priority) and sorting options (High Priority, Recently Updated). Highlight matched keywords in ticket titles and descriptions within the search results.
+(4) Team Member Profile Page (/member/:username) Display profile header with cover image, professional bio, and performance stats (Story points completed, velocity, current workload). Include content tabs for Assigned Tasks, Reported Issues, Documentation Articles, Bookmarked Tickets, and Team Following.
+(5) Global Functionality Implement a mutually exclusive "Priority Ranking" system (High/Medium/Low buttons where selecting one deselects others, with optimistic UI updates). Include a floating or modal issue creator with Markdown support for detailed acceptance criteria. Add a sticky top navbar with a workspace switcher and an expandable global search bar.
+
+3. Technical Requirements
+Programming language: TypeScript (React 18)
+Build Tool: Vite
+Styling: Tailwind CSS
+Icons: Lucide React
+Component Library: shadcn/ui (recommended)
+Package Manager: pnpm
+State Management: Zustand (for task state) or TanStack Query (for data fetching)
+Routing: React Router (required)
+Backend: None (mock data only)
+Persistence: None
+TypeScript settings: strict: true, no implicit any, usage of any is not allowed.
+UI Design: Aesthetically pleasing "Enterprise-Clean" aesthetic, well-aligned, responsive, with clear visual hierarchy and high-density information display.
+
+4. Responsive Design Requirements
+Mobile (< 768px): Bottom navigation bar (Home, Board, Notifications, Profile), sidebars hidden or moved to a hamburger menu, simplified action bar (icon-only status updates).
+Desktop (> 1024px): Fixed width container (~1200px), two-column layout (70% main workspace / 30% sprint stats & team activity), floating "Back to Top" button.
+
+5. Mock Data Requirements
+Issues/Tickets: At least 10 (Frontend, Backend, DevOps, QA categories).
+Updates/Comments: 3–5 per issue to demonstrate discussion threads.
+Users: At least 5 profiles with roles (e.g., Lead Developer, Product Manager, QA Engineer).
+Structure: Nested comment threads (two-level) for ticket discussions.
+Typing: All data structures (Issues, Users, Sprints) must be strictly typed.
+
+6. Startup Script
+Generate a start.bat file for Windows:
+
+@echo off
+echo Installing pnpm dependencies...
+call pnpm install
+echo Starting AgileNexus Development Server...
+start "" "http://localhost:5173"
+pnpm dev
+7. Documentation
+Generate a README.md file containing:
+Project Overview: Focus on the Agile/Scrum workflow optimization.
+Features List: Detailed explanation of the "Priority Interaction" and "Board Feed" logic.
+Setup Guide: Instructions on running start.bat and environment requirements (Node 18+).
+Architecture: Description of the feature-based folder structure.
+
+8. Additional Requirements
+Code must be clean with intuitive naming (e.g., IssueCard, SprintStore, useTaskAssignment).
+Comments should explain complex logic like the optimistic UI update for task priority.
+Project structure should be modular (e.g., src/features/issues, src/features/auth).
+
+9. Success Criteria
+✅ Active Sprint/Feed tab switching updates the UI without full reload.
+✅ "Read More" on long issue descriptions expands content with smooth CSS transitions.
+✅ Priority state (High/Low) updates instantly in the UI before "server" acknowledgment.
+✅ Desktop layout remains centered at 1200px; Mobile shows bottom-nav icons.
+✅ Global search bar provides instant results as the user types.
+
+GitHub Copilot: Using "Create New Workspace"
+
+I'll create the complete AgileNexus project directly in your workspace. Let me set up all the files: 
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/package.json)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/tsconfig.json)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/tsconfig.node.json)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/vite.config.ts)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/postcss.config.js)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/tailwind.config.js)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/index.html)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/public/vite.svg)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/index.css)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/main.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/App.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/lib/utils.ts)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/types/index.ts)
+
+Now let me create the mock data: 
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/data/mockData.ts)
+
+Now let me create the stores: 
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/stores/issueStore.ts)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/stores/uiStore.ts)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/stores/index.ts)
+
+Now let me create the shadcn/ui components: 
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/components/ui/button.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/components/ui/input.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/components/ui/textarea.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/components/ui/avatar.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/components/ui/badge.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/components/ui/card.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/components/ui/tabs.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/components/ui/dialog.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/components/ui/dropdown-menu.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/components/ui/label.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/components/ui/separator.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/components/ui/select.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/components/ui/skeleton.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/components/ui/scroll-area.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/components/ui/tooltip.tsx)
+
+Now let me create the layout components: 
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/components/layout/MainLayout.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/components/layout/TopNavbar.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/components/layout/BottomNavbar.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/components/layout/BackToTopButton.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/components/layout/index.ts)
+
+Now let me create the shared components: 
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/components/shared/PrioritySelector.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/components/shared/StatusBadge.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/components/shared/UserAvatar.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/components/shared/ExpandableText.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/components/shared/CategoryBadge.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/components/shared/index.ts)
+
+Now let me create the Dashboard feature: 
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/features/dashboard/Dashboard.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/features/dashboard/FeedItem.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/features/dashboard/SprintStats.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/features/dashboard/TeamActivity.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/features/dashboard/index.ts)
+
+Now let me create the Issues feature: 
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/features/issues/IssueDetail.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/features/issues/IssueHistory.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/features/issues/IssueComments.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/features/issues/FloatingActionBar.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/features/issues/IssueCreatorModal.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/features/issues/IssueCard.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/features/issues/index.ts)
+
+Now let me create the Search feature: 
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/features/search/SearchPage.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/features/search/index.ts)
+
+Now let me create the Member Profile feature: 
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/features/members/MemberProfile.tsx)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/features/members/index.ts)
+
+Now let me create the README, start.bat, and fix a few missing dependencies: 
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/start.bat)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/README.md)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/.gitignore)
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/eslint.config.js)
+
+Now let me add the missing Radix scroll-area dependency to package.json and fix any remaining issues: 
+
+Read [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/package.json#1-1), lines 1 to 50
+
+Using "Replace String in File"
+
+
+```
+
+```
+Now let me install dependencies and check for any errors: 
+
+Ran terminal command: cd "d:\Bug Bash\UI\case_26_01_21\Claude-Opus-4.5\v-owenhu_26_01_21_case1" ; pnpm install
+
+Now let's check for TypeScript errors: 
+
+Ran terminal command: cd "d:\Bug Bash\UI\case_26_01_21\Claude-Opus-4.5\v-owenhu_26_01_21_case1" ; npx tsc --noEmit 2>&1 | Select-Object -First 50
+
+Using "Replace String in File"
+
+
+```
+
+```
+Summarized conversation historyNow let me run the TypeScript check again to verify the configuration is fixed: Optimizing tool selection...
+
+Ran terminal command: cd "d:\Bug Bash\UI\case_26_01_21\Claude-Opus-4.5\v-owenhu_26_01_21_case1" ; npx tsc --noEmit
+
+I need to fix these TypeScript errors. Let me create the missing Progress component and fix the unused imports: 
+
+Created [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/components/ui/progress.tsx)
+
+Read [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/features/issues/FloatingActionBar.tsx#1-1), lines 1 to 30
+
+Read [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/features/issues/IssueDetail.tsx#1-1), lines 1 to 30
+
+Now let me fix the unused imports: 
+
+Using "Multi-Replace String in Files"
+
+
+```
+
+```
+
+```
+
+```
+Now I need to add the @radix-ui/react-progress dependency to package.json: 
+
+Read [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/package.json#1-1), lines 1 to 40
+
+Using "Replace String in File"
+
+
+```
+
+```
+
+
+Ran terminal command: cd "d:\Bug Bash\UI\case_26_01_21\Claude-Opus-4.5\v-owenhu_26_01_21_case1" ; pnpm install
+
+Ran terminal command: cd "d:\Bug Bash\UI\case_26_01_21\Claude-Opus-4.5\v-owenhu_26_01_21_case1" ; npx tsc --noEmit
+
+Let me check the SprintStats.tsx file: 
+
+Read [](file:///d%3A/Bug%20Bash/UI/case_26_01_21/Claude-Opus-4.5/v-owenhu_26_01_21_case1/src/features/dashboard/SprintStats.tsx)
+
+The file has both an import and a local definition of `Progress`. I'll remove the local definition since we now have a proper component: 
+
+Using "Replace String in File"
+
+
+```
+
+```
+
+
+Ran terminal command: cd "d:\Bug Bash\UI\case_26_01_21\Claude-Opus-4.5\v-owenhu_26_01_21_case1" ; npx tsc --noEmit
+
+TypeScript compilation is now successful. Let me start the development server to verify the application works: 
+
+Ran terminal command: cd "d:\Bug Bash\UI\case_26_01_21\Claude-Opus-4.5\v-owenhu_26_01_21_case1" ; pnpm dev
+
+The application is now running successfully. Let me open it in the browser to verify: 
+
+Opened Simple Browser at http://localhost:5173/
+
+I've fixed all the TypeScript configuration and compilation errors. The **AgileNexus Enterprise Scrum Management System** is now running successfully at `http://localhost:5173/`.
+
+### Fixes Applied:
+1. **tsconfig.node.json** - Added `"composite": true` and related settings to fix the project references configuration
+2. **Created Progress component** - Added the missing `@/components/ui/progress.tsx` component
+3. **Added @radix-ui/react-progress** - Added the required dependency to package.json
+4. **Removed duplicate Progress definition** - Fixed conflict in SprintStats.tsx by removing the inline Progress component
+5. **Fixed unused imports** - Removed `Loader2` from FloatingActionBar.tsx and `TabsContent` from IssueDetail.tsx
+
+### Project Summary:
+The complete AgileNexus system includes all 5 requested features:
+- **Dashboard/Feed Homepage** - Activity feed with infinite scroll, sprint stats, team activity
+- **Issue Detail Page** - Full Markdown support, history, comments, floating action bar
+- **Search & Filter Page** - Instant search with filters by status, priority, assignee
+- **Team Member Profile** - User stats, activity tabs, contribution overview
+- **Global Functionality** - Mutually exclusive Priority Ranking with optimistic UI updates
+
+The app is fully responsive with mobile bottom navigation and desktop 1200px centered layout.
+
+Made changes.
