@@ -1,0 +1,41 @@
+Role & Objective:
+Act as a senior frontend engineer. In a single run, build an "AgileNexus" enterprise-clean Agile/Scrum UI sample that meets all specified functional, technical, responsive, and documentation requirements.
+
+Inputs & Context:
+- Target app: AgileNexus, an Agile project management tool for POs, scrum masters, and developers.
+- Use mock data only (no backend, no persistence). Provide at least 10 issues (Frontend, Backend, DevOps, QA), 3–5 updates/comments per issue with two-level nested threads, and at least 5 user profiles with roles. All domain structures (Issues, Users, Sprints, etc.) must be strictly typed.
+- Routes: / (Feed/Dashboard), /issue/:id (Issue Detail), /search?q=keyword (Search & Filter), /member/:username (Team Member Profile).
+
+Step-by-Step Instructions:
+1) Project setup in current working directory (create folder "AgileNexus" if absent): initialize Vite + React 18 + TypeScript with pnpm; add Tailwind CSS, lucide-react, shadcn/ui (or similar primitives), React Router, Zustand (for task state), TanStack Query (for data fetching patterns), marked/react-markdown for Markdown, and set TypeScript strict with no implicit any.
+2) Configure tooling: strict tsconfig, vite config, Tailwind config, postcss. Ensure aliasing (e.g., @ for src) and React JSX runtime. Styling aesthetic: enterprise-clean, high-density, well-aligned.
+3) Data & typing: Define strict TypeScript types (Priority, Status, Issue, IssueComment with nested children, UserProfile, SprintStat, FeedItem, Attachment). Populate mock data per requirements.
+4) Global UI: sticky top navbar with workspace switcher, expandable/instant global search bar (typeahead, highlight matches, navigates to issues), floating or modal issue creator with Markdown acceptance criteria preview, mutually exclusive priority ranking (High/Medium/Low) with optimistic UI updates (comment code to explain), and pending state indicator.
+5) Responsive layout: Desktop (>1024px) centered ~1200px, two-column (≈70% main, 30% sidebar), sticky aside, floating "Back to Top" button. Mobile (<768px) bottom navigation (Home, Board, Notifications, Profile), hidden/moved sidebars, icon-only action bar where applicable.
+6) Pages:
+   - Feed/Dashboard (/): Infinite scroll activity feed with IntersectionObserver sentinel; tabs Team Updates / My Tasks / Mentions; feed cards show title, truncated description with smooth "Read More" expansion, optional attachments/thumbnails, priority indicator, status, comment count; tab switching without reload.
+   - Issue Detail (/issue/:id): Header with title, status (To Do/In Progress/Done), priority tags, actions (Assign to Me, Log Work), sortable history list (Activity or Time), rich text/Markdown content, floating interaction bar for status updates/approvals, nested comments (two levels), priority pills with optimistic updates.
+   - Search & Filter (/search?q=keyword): Advanced filters (Project, Sprint, Member, Priority) and sorting (High Priority, Recently Updated); highlight matched keywords in titles/descriptions; show project/sprint/assignee/updated metadata.
+   - Team Member Profile (/member/:username): Cover header, avatar, bio, role; stats (story points completed, velocity, current workload); tabs for Assigned Tasks, Reported Issues, Documentation Articles, Bookmarked Tickets, Team Following.
+7) Global functionality: Priority ranking buttons are mutually exclusive; state updates instantly before mock server acknowledgment. Ensure optimistic UI logic is commented. No persistence.
+8) Scripts & docs: Provide start.bat (Windows) that installs pnpm deps and starts dev server, opening http://localhost:5173. Provide README with project overview (Agile/Scrum workflow focus), detailed features (priority interaction, board feed logic), setup guide (Node 18+, run start.bat), and architecture (feature-based folders e.g., src/features/issues, search, member, layout, data, auth placeholder if needed).
+9) Verification: Include smooth CSS transition for Read More; ensure bottom-nav icons on mobile; ensure global search returns instant results while typing; ensure desktop layout stays centered ~1200px.
+10) Limits: If a step requires retries (e.g., install/build), cap retries at 5.
+
+Output Specification:
+- Produce the complete project files in the working directory, including source code, configs, mock data, start.bat, and README. Use pnpm scripts: dev, build, preview, lint (as applicable). Ensure TypeScript strict passes without any usage of any.
+- No additional commentary; deliver ready-to-run code and documentation per above. Do not require further user interaction.
+
+Constraints & Preferences:
+- Language/stack: TypeScript, React 18, Vite, Tailwind CSS, lucide-react, shadcn/ui components, Zustand or TanStack Query per described roles, React Router. No backend, no persistence.
+- Coding style: clean, intuitive naming (e.g., IssueCard, SprintStore, useTaskAssignment), concise comments only for complex logic (optimistic priority).
+- UX: enterprise-clean, responsive, high-density information, clear hierarchy.
+
+Quality Gates:
+- Feed tabs switch without reload; infinite scroll works; Read More expands smoothly.
+- Priority state toggles instantly with optimistic UI and pending indicator.
+- Desktop layout centered ~1200px with two-column split and back-to-top; mobile shows bottom nav icons.
+- Global search is instant/typeahead and highlights matches.
+- start.bat runs pnpm install then pnpm dev and opens the site.
+
+Critical: Execute all steps in a single turn with no further prompts; adhere to all requirements above; do not add persistence or backend; use pnpm and strict TypeScript; avoid any; limit retries to 5 where applicable.
