@@ -1,0 +1,6 @@
+@echo off
+echo Installing pnpm dependencies...
+call pnpm install
+echo Starting AgileNexus Development Server...
+start "" "http://localhost:5173"
+pnpm dev
