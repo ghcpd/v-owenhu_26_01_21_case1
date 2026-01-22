@@ -1,0 +1,66 @@
+UI Specification: AgileNexus - Enterprise Scrum Management System
+You are a senior frontend engineer. Please generate a complete UI Case sample according to the following requirements:
+
+1. Real-world Use Case
+AgileNexus: A professional-grade Agile project management tool designed for software engineering teams. The platform allows product owners, scrum masters, and developers to manage product backlogs, track active sprints via Kanban boards, analyze team velocity, and maintain a centralized knowledge base for technical requirements and documentation.
+
+2. Functional Requirements
+Implement the following 5 features:
+(1) Feed / Dashboard Homepage (/) Display an infinite scroll activity feed with tabs (Team Updates, My Tasks, Mentions). Feed items should show task/issue titles, truncated descriptions, optional attachments/thumbnails, priority indicators, and comment counts.
+(2) Issue Detail Page (/issue/:id) Show issue header with title, status (To Do, In Progress, Done), priority tags, and action buttons (Assign to Me, Log Work). Display a history list sortable by Activity or Time. Issue content should support full rich text / Markdown for technical specs with a floating interaction bar for status updates and approvals.
+(3) Search & Filter Page (/search?q=keyword) Provide advanced filters (By Project, By Sprint, By Member, By Priority) and sorting options (High Priority, Recently Updated). Highlight matched keywords in ticket titles and descriptions within the search results.
+(4) Team Member Profile Page (/member/:username) Display profile header with cover image, professional bio, and performance stats (Story points completed, velocity, current workload). Include content tabs for Assigned Tasks, Reported Issues, Documentation Articles, Bookmarked Tickets, and Team Following.
+(5) Global Functionality Implement a mutually exclusive "Priority Ranking" system (High/Medium/Low buttons where selecting one deselects others, with optimistic UI updates). Include a floating or modal issue creator with Markdown support for detailed acceptance criteria. Add a sticky top navbar with a workspace switcher and an expandable global search bar.
+
+3. Technical Requirements
+Programming language: TypeScript (React 18)
+Build Tool: Vite
+Styling: Tailwind CSS
+Icons: Lucide React
+Component Library: shadcn/ui (recommended)
+Package Manager: pnpm
+State Management: Zustand (for task state) or TanStack Query (for data fetching)
+Routing: React Router (required)
+Backend: None (mock data only)
+Persistence: None
+TypeScript settings: strict: true, no implicit any, usage of any is not allowed.
+UI Design: Aesthetically pleasing "Enterprise-Clean" aesthetic, well-aligned, responsive, with clear visual hierarchy and high-density information display.
+
+4. Responsive Design Requirements
+Mobile (< 768px): Bottom navigation bar (Home, Board, Notifications, Profile), sidebars hidden or moved to a hamburger menu, simplified action bar (icon-only status updates).
+Desktop (> 1024px): Fixed width container (~1200px), two-column layout (70% main workspace / 30% sprint stats & team activity), floating "Back to Top" button.
+
+5. Mock Data Requirements
+Issues/Tickets: At least 10 (Frontend, Backend, DevOps, QA categories).
+Updates/Comments: 3–5 per issue to demonstrate discussion threads.
+Users: At least 5 profiles with roles (e.g., Lead Developer, Product Manager, QA Engineer).
+Structure: Nested comment threads (two-level) for ticket discussions.
+Typing: All data structures (Issues, Users, Sprints) must be strictly typed.
+
+6. Startup Script
+Generate a start.bat file for Windows:
+
+@echo off
+echo Installing pnpm dependencies...
+call pnpm install
+echo Starting AgileNexus Development Server...
+start "" "http://localhost:5173"
+pnpm dev
+7. Documentation
+Generate a README.md file containing:
+Project Overview: Focus on the Agile/Scrum workflow optimization.
+Features List: Detailed explanation of the "Priority Interaction" and "Board Feed" logic.
+Setup Guide: Instructions on running start.bat and environment requirements (Node 18+).
+Architecture: Description of the feature-based folder structure.
+
+8. Additional Requirements
+Code must be clean with intuitive naming (e.g., IssueCard, SprintStore, useTaskAssignment).
+Comments should explain complex logic like the optimistic UI update for task priority.
+Project structure should be modular (e.g., src/features/issues, src/features/auth).
+
+9. Success Criteria
+✅ Active Sprint/Feed tab switching updates the UI without full reload.
+✅ "Read More" on long issue descriptions expands content with smooth CSS transitions.
+✅ Priority state (High/Low) updates instantly in the UI before "server" acknowledgment.
+✅ Desktop layout remains centered at 1200px; Mobile shows bottom-nav icons.
+✅ Global search bar provides instant results as the user types.
